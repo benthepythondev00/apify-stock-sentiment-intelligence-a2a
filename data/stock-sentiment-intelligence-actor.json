@@ -1,0 +1,54 @@
+{
+  "actor": "benthepythondev/stock-sentiment-intelligence",
+  "actor_id": "KzHVThgkTQP46fASS",
+  "name": "stock-sentiment-intelligence",
+  "title": "Stock Sentiment Intelligence",
+  "username": "benthepythondev",
+  "description": "Returns the stock and crypto tickers Reddit is talking about: mentions and upvotes in 24 hours, rank and its change, mention growth in percent, engagement ratio and a BULLISH, BEARISH or NEUTRAL signal. Covers WallStreetBets, r/stocks and r/investing. Spot trending tickers early.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "AI",
+    "OTHER"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-KzHVThgkTQP46fASS-TczaXpSIfQ-Gemini_Generated_Image_mkx4t8mkx4t8mkx4.jpg",
+  "store_url": "https://apify.com/benthepythondev/stock-sentiment-intelligence",
+  "version": "1.0.21",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 0.005,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Single result in the default dataset.",
+        "price_usd_free": 0.004,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "mode": "trending",
+    "filterType": "all-stocks",
+    "sources": [
+      "wallstreetbets",
+      "stocks",
+      "investing"
+    ],
+    "maxResults": 5,
+    "includeCrypto": false
+  },
+  "stats": {
+    "total_runs": 3182,
+    "total_users": 64,
+    "users_30d": 6
+  },
+  "generated_at": "2026-12-22T00:05:40Z"
+}

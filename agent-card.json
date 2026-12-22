@@ -1,0 +1,150 @@
+{
+  "name": "Stock Sentiment Intelligence",
+  "description": "Returns the stock and crypto tickers Reddit is talking about: mentions and upvotes in 24 hours, rank and its change, mention growth in percent, engagement ratio and a BULLISH, BEARISH or NEUTRAL signal. Covers WallStreetBets, r/stocks and r/investing. Spot trending tickers early.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-stock-sentiment-intelligence-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.21",
+  "documentationUrl": "https://apify.com/benthepythondev/stock-sentiment-intelligence",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "stock.trending",
+      "name": "Get trending Reddit stock and crypto mentions with sentiment signals",
+      "description": "Return the tickers Reddit is talking about right now, ranked by the Apify Stock Sentiment Intelligence Actor. Covers the aggregated all-stocks and all-crypto feeds plus r/wallstreetbets, r/stocks, r/investing, r/CryptoCurrency, r/pennystocks, r/options, r/Daytrading, r/Robinhood and r/StockMarket. Each row has ticker, name, rank, mentions_24h, upvotes_24h, rank_24h_ago, mentions_24h_ago, mention_change_pct, rank_change, engagement_ratio, sentiment_signal (STRONG_BULLISH, BULLISH, NEUTRAL, BEARISH or STRONG_BEARISH), source and scraped_at. Choose filterType (default all-stocks), maxResults from 1 to 500 (default 10), and includeCrypto to add top crypto rows to an all-stocks run. Maps to the Apify Actor input mode trending.",
+      "tags": [
+        "stock-sentiment",
+        "reddit",
+        "wallstreetbets",
+        "trending-stocks",
+        "crypto",
+        "mentions",
+        "momentum",
+        "sentiment",
+        "alternative-data",
+        "apify"
+      ],
+      "examples": [
+        "What are the top trending stocks on WallStreetBets right now?",
+        "Get 20 trending stock tickers from all-stocks",
+        "{\"filterType\": \"wallstreetbets\", \"maxResults\": 10, \"includeCrypto\": false}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "stock.tickers",
+      "name": "Look up Reddit sentiment for specific stock or crypto tickers",
+      "description": "Look up one or more tickers on the Reddit mention leaderboard and return one row per requested ticker with rank, mentions_24h, upvotes_24h, mentions_24h_ago, rank_24h_ago, mention_change_pct, rank_change, engagement_ratio, sentiment_signal, source and scraped_at. Tickers with no current chatter return a row with sentiment_signal NOT_FOUND and source not_found. Pass up to 50 tickers in tickers as an array or comma-separated string such as NVDA, TSLA, BTC; symbols are upper-cased and a leading $ is accepted. Maps to the Apify Actor input mode specific_tickers.",
+      "tags": [
+        "ticker-lookup",
+        "stock-sentiment",
+        "reddit",
+        "mentions",
+        "nvda",
+        "tsla",
+        "crypto",
+        "sentiment",
+        "apify"
+      ],
+      "examples": [
+        "Look up Reddit sentiment for NVDA and TSLA",
+        "Get mention momentum for $BTC and $ETH",
+        "{\"tickers\": [\"NVDA\", \"TSLA\", \"BTC\"]}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "stock.multi_source",
+      "name": "Compare Reddit stock sentiment across subreddits",
+      "description": "Fetch the trending ticker leaderboard from several Reddit communities in one run so you can compare them side by side. Pass up to 11 sources from all-stocks, all-crypto, wallstreetbets, stocks, investing, cryptocurrency, pennystocks, options, daytrading, robinhood and stockmarket (default wallstreetbets, stocks, investing) and maxResults from 1 to 500 (default 10). The Actor returns maxResults divided by the number of sources from each community, so keep maxResults at least the number of sources. Each row carries its source, ticker, name, rank, mentions_24h, upvotes_24h, mention_change_pct, rank_change, engagement_ratio, sentiment_signal and scraped_at. Maps to the Apify Actor input mode multi_source.",
+      "tags": [
+        "reddit",
+        "subreddit-comparison",
+        "wallstreetbets",
+        "stocks",
+        "investing",
+        "crypto",
+        "sentiment",
+        "multi-source",
+        "apify"
+      ],
+      "examples": [
+        "Compare trending stock sentiment across wallstreetbets, stocks and investing",
+        "Get the top tickers from r/options and r/pennystocks",
+        "{\"sources\": [\"wallstreetbets\", \"stocks\", \"investing\"], \"maxResults\": 30}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "stock.sentiment_summary",
+      "name": "Summarize Reddit stock sentiment rows into deterministic statistics",
+      "description": "Run the same Stock Sentiment Intelligence request and return deterministic aggregates calculated only from the returned rows: result count, source distribution, counts for each sentiment_signal, total mentions_24h, upvotes_24h and mentions_24h_ago, averages for mentions_24h, mention_change_pct, rank_change and engagement_ratio, the top 5 tickers by mentions_24h, top 5 gainers and top 5 losers by mention_change_pct, NOT_FOUND tickers, and missing-field counts. Choose the underlying mode with mode (trending, specific_tickers or multi_source; inferred from tickers or sources when omitted) and pass that mode's fields (filterType, includeCrypto, tickers, sources, maxResults). No figure is estimated or invented; NOT_FOUND rows are counted separately and excluded from momentum rankings.",
+      "tags": [
+        "stock-sentiment",
+        "summary",
+        "statistics",
+        "analytics",
+        "reddit",
+        "wallstreetbets",
+        "momentum",
+        "top-gainers",
+        "apify"
+      ],
+      "examples": [
+        "Summarize trending stock sentiment on wallstreetbets",
+        "Which tickers are gaining the most mentions on Reddit today?",
+        "{\"skill\": \"stock.sentiment_summary\", \"mode\": \"trending\", \"filterType\": \"all-stocks\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-KzHVThgkTQP46fASS-TczaXpSIfQ-Gemini_Generated_Image_mkx4t8mkx4t8mkx4.jpg"
+}

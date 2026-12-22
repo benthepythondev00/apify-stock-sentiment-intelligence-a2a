@@ -1,0 +1,55 @@
+# Stock Sentiment Intelligence A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Stock Sentiment Intelligence Apify Actor, returning Reddit stock and crypto mention leaderboards, per-ticker sentiment rows and deterministic sentiment summaries.
+
+## What it is
+
+Stock Sentiment Intelligence A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/stock-sentiment-intelligence. Agents discover it at `/.well-known/agent-card.json`, read the four skills, and call `POST /a2a` with JSON-RPC 2.0. It returns trending ticker leaderboards, per-ticker lookups, cross-subreddit comparisons and deterministic summaries, without a Reddit login.
+
+## Skills
+
+- `stock.trending`: fetch the ranked Reddit ticker leaderboard for one filter. Input is filterType (all-stocks, all-crypto, wallstreetbets, stocks, investing, cryptocurrency, pennystocks, options, daytrading, robinhood or stockmarket, default all-stocks), maxResults (1 to 500, default 10) and includeCrypto (boolean, default false, adds top crypto rows to an all-stocks run). Rows include ticker, name, rank, mentions_24h, upvotes_24h, rank_24h_ago, mentions_24h_ago, mention_change_pct, rank_change, engagement_ratio, sentiment_signal, source and scraped_at.
+- `stock.tickers`: look up up to 50 tickers and return one row per symbol. Input is tickers (array or comma-separated string; a leading $ is accepted). Symbols with no current chatter return sentiment_signal NOT_FOUND and source not_found.
+- `stock.multi_source`: fetch the leaderboard from several communities in one run, tagged with each row's source. Input is sources (any filterType value, default wallstreetbets, stocks and investing) and maxResults (1 to 500, default 10). The Actor returns maxResults divided by the number of sources from each community.
+- `stock.sentiment_summary`: run the same lookup and compute result count, source shares, sentiment_signal counts, totals for mentions_24h, upvotes_24h and mentions_24h_ago, averages for numeric fields, top 5 tickers by mentions, top 5 gainers and top 5 losers by mention_change_pct, NOT_FOUND tickers and missing-field counts from the returned rows only. Select the underlying mode with mode (trending, specific_tickers or multi_source).
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-stock-sentiment-intelligence-a2a.git
+cd apify-stock-sentiment-intelligence-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default input: mode trending, filterType all-stocks, maxResults 10, includeCrypto false.
+- Sentiment signals: STRONG_BULLISH, BULLISH, NEUTRAL, BEARISH, STRONG_BEARISH, plus NOT_FOUND for unmatched tickers.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/stock-sentiment-intelligence
+- Source: https://github.com/benthepythondev00/apify-stock-sentiment-intelligence-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"filterType":"wallstreetbets","maxResults":10}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify, Reddit or ApeWisdom. Mention data comes from public Reddit discussion metrics; it is not financial advice.
